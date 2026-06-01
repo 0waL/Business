@@ -48,6 +48,27 @@
     .nav-links { display: flex; gap: 32px; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
     .nav-links a:hover { color: var(--text); }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+
+    /* Language switcher */
+    .lang-switcher {
+      display: flex; gap: 4px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px;
+    }
+    .lang-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: .78rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 7px;
+      transition: background .2s, color .2s;
+      letter-spacing: .3px;
+    }
+    .lang-btn.active {
+      background: var(--accent); color: #fff;
+    }
+    .lang-btn:hover:not(.active) { color: var(--text); background: rgba(255,255,255,.06); }
+
     .nav-cta {
       background: var(--accent); color: #fff;
       padding: 10px 22px; border-radius: 10px;
@@ -71,7 +92,6 @@
         radial-gradient(ellipse 40% 40% at 80% 80%, rgba(192,132,252,.10) 0%, transparent 60%);
     }
 
-    /* sound wave animation */
     .wave-container {
       display: flex; align-items: center; gap: 5px;
       margin-bottom: 28px;
@@ -214,7 +234,7 @@
       position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(135deg, var(--accent), #9b5cf6);
       color: #fff; font-size: .75rem; font-weight: 700; padding: 4px 18px;
-      border-radius: 999px; letter-spacing: .5px;
+      border-radius: 999px; letter-spacing: .5px; white-space: nowrap;
     }
     .plan-name { font-size: .9rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
     .plan-price { font-size: 3rem; font-weight: 800; margin: 16px 0 4px; letter-spacing: -1.5px; }
@@ -281,7 +301,6 @@
     }
     .cta-section h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -1px; }
     .cta-section p { color: var(--muted); margin-top: 16px; font-size: 1.05rem; }
-    .cta-section .hero-actions { justify-content: center; }
 
     /* ── FOOTER ── */
     footer {
@@ -292,9 +311,13 @@
     footer .logo { font-size: 1.2rem; }
     footer p { color: var(--muted); font-size: .85rem; }
 
+    /* ── LANG TRANSITION ── */
+    [data-i18n] { transition: opacity .15s ease; }
+    body.lang-switching [data-i18n] { opacity: 0; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
+      nav { padding: 16px 20px; gap: 10px; }
       .nav-links { display: none; }
       footer { padding: 32px 24px; flex-direction: column; text-align: center; }
     }
@@ -306,12 +329,19 @@
 <nav>
   <div class="logo">NoiseLens</div>
   <ul class="nav-links">
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#profit">ROI</a></li>
+    <li><a href="#how" data-i18n="nav.how">How It Works</a></li>
+    <li><a href="#features" data-i18n="nav.features">Features</a></li>
+    <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+    <li><a href="#profit" data-i18n="nav.roi">ROI</a></li>
   </ul>
-  <a href="#trial" class="nav-cta">Start Free Trial</a>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ko">한국어</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+    </div>
+    <a href="#trial" class="nav-cta" data-i18n="nav.cta">Start Free Trial</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -322,25 +352,25 @@
     <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
     <div class="wave-bar"></div>
   </div>
-  <div class="badge"><span class="badge-dot"></span>AI-Powered Acoustic Management</div>
-  <h1>Your Space Sounds<br /><span>Exactly Right.</span></h1>
-  <p class="hero-sub">NoiseLens uses real-time AI to detect environmental noise and automatically adjust background audio — so your cafe, office, or coworking space always feels perfect.</p>
+  <div class="badge"><span class="badge-dot"></span><span data-i18n="hero.badge">AI-Powered Acoustic Management</span></div>
+  <h1 data-i18n="hero.h1.plain">Your Space Sounds<br /><span data-i18n="hero.h1.highlight">Exactly Right.</span></h1>
+  <p class="hero-sub" data-i18n="hero.sub">NoiseLens uses real-time AI to detect environmental noise and automatically adjust background audio — so your cafe, office, or coworking space always feels perfect.</p>
   <div class="hero-actions">
-    <a href="#trial" class="btn-primary">Start 30-Day Free Trial</a>
-    <a href="#how" class="btn-secondary">See How It Works</a>
+    <a href="#trial" class="btn-primary" data-i18n="hero.cta1">Start 30-Day Free Trial</a>
+    <a href="#how" class="btn-secondary" data-i18n="hero.cta2">See How It Works</a>
   </div>
   <div class="hero-stats">
     <div class="stat-item">
       <div class="stat-num">$29</div>
-      <div class="stat-label">Per Location / Month</div>
+      <div class="stat-label" data-i18n="hero.stat1">Per Location / Month</div>
     </div>
     <div class="stat-item">
       <div class="stat-num">30</div>
-      <div class="stat-label">Day Free Trial</div>
+      <div class="stat-label" data-i18n="hero.stat2">Day Free Trial</div>
     </div>
     <div class="stat-item">
       <div class="stat-num">$5,300</div>
-      <div class="stat-label">Est. Net Profit @ 200 Clients</div>
+      <div class="stat-label" data-i18n="hero.stat3">Est. Net Profit @ 200 Clients</div>
     </div>
   </div>
 </section>
@@ -348,29 +378,29 @@
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
   <div class="container">
-    <div class="section-label">How It Works</div>
-    <h2 class="section-title">Set It. Forget It. Sound Perfect.</h2>
-    <p class="section-sub">NoiseLens handles everything automatically — no manual adjustments needed.</p>
+    <div class="section-label" data-i18n="how.label">How It Works</div>
+    <h2 class="section-title" data-i18n="how.title">Set It. Forget It. Sound Perfect.</h2>
+    <p class="section-sub" data-i18n="how.sub">NoiseLens handles everything automatically — no manual adjustments needed.</p>
     <div class="steps">
       <div class="step-card">
         <div class="step-num">1</div>
-        <h3>Install & Connect</h3>
-        <p>Plug in the NoiseLens sensor and connect to your Wi-Fi. Setup takes under 5 minutes with no technical expertise required.</p>
+        <h3 data-i18n="how.s1.title">Install & Connect</h3>
+        <p data-i18n="how.s1.body">Plug in the NoiseLens sensor and connect to your Wi-Fi. Setup takes under 5 minutes with no technical expertise required.</p>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
-        <h3>AI Listens Constantly</h3>
-        <p>Our sound classification AI monitors ambient noise levels in real-time, detecting changes in crowd size, conversations, and activity.</p>
+        <h3 data-i18n="how.s2.title">AI Listens Constantly</h3>
+        <p data-i18n="how.s2.body">Our sound classification AI monitors ambient noise levels in real-time, detecting changes in crowd size, conversations, and activity.</p>
       </div>
       <div class="step-card">
         <div class="step-num">3</div>
-        <h3>Audio Adjusts Automatically</h3>
-        <p>When noise rises, NoiseLens shifts to focused, low-distraction audio. When it's quiet, it eases into a warmer, more ambient soundscape.</p>
+        <h3 data-i18n="how.s3.title">Audio Adjusts Automatically</h3>
+        <p data-i18n="how.s3.body">When noise rises, NoiseLens shifts to focused, low-distraction audio. When it's quiet, it eases into a warmer, more ambient soundscape.</p>
       </div>
       <div class="step-card">
         <div class="step-num">4</div>
-        <h3>Monitor via Dashboard</h3>
-        <p>Track acoustic trends, override settings, and customize thresholds from a clean web dashboard — anytime, anywhere.</p>
+        <h3 data-i18n="how.s4.title">Monitor via Dashboard</h3>
+        <p data-i18n="how.s4.body">Track acoustic trends, override settings, and customize thresholds from a clean web dashboard — anytime, anywhere.</p>
       </div>
     </div>
   </div>
@@ -379,39 +409,39 @@
 <!-- FEATURES -->
 <section id="features">
   <div class="container">
-    <div class="section-label">Features</div>
-    <h2 class="section-title">Everything Your Space Needs</h2>
-    <p class="section-sub">Powerful under the hood. Invisible in practice.</p>
+    <div class="section-label" data-i18n="feat.label">Features</div>
+    <h2 class="section-title" data-i18n="feat.title">Everything Your Space Needs</h2>
+    <p class="section-sub" data-i18n="feat.sub">Powerful under the hood. Invisible in practice.</p>
     <div class="features-grid">
       <div class="feature-card">
         <div class="feature-icon">🎙️</div>
-        <h3>Real-Time Sound Classification</h3>
-        <p>AI-powered microphone array classifies noise types — chatter, music bleed, HVAC — and responds in milliseconds.</p>
+        <h3 data-i18n="feat.f1.title">Real-Time Sound Classification</h3>
+        <p data-i18n="feat.f1.body">AI-powered microphone array classifies noise types — chatter, music bleed, HVAC — and responds in milliseconds.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🎵</div>
-        <h3>Dynamic Audio Engine</h3>
-        <p>Curated adaptive playlists that shift genre, tempo, and volume based on live acoustic conditions — not just a timer.</p>
+        <h3 data-i18n="feat.f2.title">Dynamic Audio Engine</h3>
+        <p data-i18n="feat.f2.body">Curated adaptive playlists that shift genre, tempo, and volume based on live acoustic conditions — not just a timer.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">📊</div>
-        <h3>Analytics Dashboard</h3>
-        <p>Visual noise heatmaps, peak hours, and audio response logs. Understand your space like never before.</p>
+        <h3 data-i18n="feat.f3.title">Analytics Dashboard</h3>
+        <p data-i18n="feat.f3.body">Visual noise heatmaps, peak hours, and audio response logs. Understand your space like never before.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">⚙️</div>
-        <h3>Fully Customizable</h3>
-        <p>Set your preferred noise thresholds, audio genres, and volume limits. NoiseLens adapts to your brand and vibe.</p>
+        <h3 data-i18n="feat.f4.title">Fully Customizable</h3>
+        <p data-i18n="feat.f4.body">Set your preferred noise thresholds, audio genres, and volume limits. NoiseLens adapts to your brand and vibe.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🔗</div>
-        <h3>Multi-Location Management</h3>
-        <p>Manage all your locations from a single dashboard. Chain operators can set global profiles or customize per-location.</p>
+        <h3 data-i18n="feat.f5.title">Multi-Location Management</h3>
+        <p data-i18n="feat.f5.body">Manage all your locations from a single dashboard. Chain operators can set global profiles or customize per-location.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🔒</div>
-        <h3>Privacy-First Design</h3>
-        <p>NoiseLens measures decibel levels and patterns — never records or stores voice content. GDPR-ready by design.</p>
+        <h3 data-i18n="feat.f6.title">Privacy-First Design</h3>
+        <p data-i18n="feat.f6.body">NoiseLens measures decibel levels and patterns — never records or stores voice content. GDPR-ready by design.</p>
       </div>
     </div>
   </div>
@@ -420,29 +450,29 @@
 <!-- TARGET CUSTOMERS -->
 <section style="background: var(--surface);">
   <div class="container">
-    <div class="section-label">Who It's For</div>
-    <h2 class="section-title">Built for Spaces That Matter</h2>
-    <p class="section-sub">Any business where ambiance drives experience — NoiseLens fits right in.</p>
+    <div class="section-label" data-i18n="who.label">Who It's For</div>
+    <h2 class="section-title" data-i18n="who.title">Built for Spaces That Matter</h2>
+    <p class="section-sub" data-i18n="who.sub">Any business where ambiance drives experience — NoiseLens fits right in.</p>
     <div class="targets-grid">
       <div class="target-card">
         <div class="target-icon">☕</div>
-        <h3>Cafes</h3>
-        <p>Keep the buzz without the chaos. Create an atmosphere that keeps customers coming back.</p>
+        <h3 data-i18n="who.t1.title">Cafes</h3>
+        <p data-i18n="who.t1.body">Keep the buzz without the chaos. Create an atmosphere that keeps customers coming back.</p>
       </div>
       <div class="target-card">
         <div class="target-icon">💼</div>
-        <h3>Corporate Offices</h3>
-        <p>Boost focus and reduce fatigue with scientifically tuned acoustic environments.</p>
+        <h3 data-i18n="who.t2.title">Corporate Offices</h3>
+        <p data-i18n="who.t2.body">Boost focus and reduce fatigue with scientifically tuned acoustic environments.</p>
       </div>
       <div class="target-card">
         <div class="target-icon">🏢</div>
-        <h3>Coworking Spaces</h3>
-        <p>Cater to dozens of different working styles simultaneously, automatically.</p>
+        <h3 data-i18n="who.t3.title">Coworking Spaces</h3>
+        <p data-i18n="who.t3.body">Cater to dozens of different working styles simultaneously, automatically.</p>
       </div>
       <div class="target-card">
         <div class="target-icon">🍽️</div>
-        <h3>Restaurants</h3>
-        <p>Match the energy of the dining rush without manual adjustments mid-service.</p>
+        <h3 data-i18n="who.t4.title">Restaurants</h3>
+        <p data-i18n="who.t4.body">Match the energy of the dining rush without manual adjustments mid-service.</p>
       </div>
     </div>
   </div>
@@ -451,36 +481,36 @@
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="container" style="text-align:center">
-    <div class="section-label">Pricing</div>
-    <h2 class="section-title">Simple, Transparent Pricing</h2>
-    <p class="section-sub" style="margin: 12px auto 0;">One price per location. No hidden fees. Cancel anytime.</p>
+    <div class="section-label" data-i18n="price.label">Pricing</div>
+    <h2 class="section-title" data-i18n="price.title">Simple, Transparent Pricing</h2>
+    <p class="section-sub" style="margin: 12px auto 0;" data-i18n="price.sub">One price per location. No hidden fees. Cancel anytime.</p>
     <div class="pricing-grid">
       <div class="pricing-card">
-        <div class="plan-name">Monthly</div>
-        <div class="plan-price">$29 <span>/ mo</span></div>
-        <div class="plan-note">Per location · No commitment</div>
+        <div class="plan-name" data-i18n="price.m.name">Monthly</div>
+        <div class="plan-price">$29 <span data-i18n="price.m.period">/ mo</span></div>
+        <div class="plan-note" data-i18n="price.m.note">Per location · No commitment</div>
         <ul class="plan-features">
-          <li><span class="check">✓</span> Real-time noise monitoring</li>
-          <li><span class="check">✓</span> Dynamic audio adjustment</li>
-          <li><span class="check">✓</span> Analytics dashboard</li>
-          <li><span class="check">✓</span> Email support</li>
-          <li><span class="check">✓</span> 30-day free trial</li>
+          <li><span class="check">✓</span><span data-i18n="price.m.f1">Real-time noise monitoring</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.m.f2">Dynamic audio adjustment</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.m.f3">Analytics dashboard</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.m.f4">Email support</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.m.f5">30-day free trial</span></li>
         </ul>
-        <a href="#trial" class="btn-plan btn-plan-outline">Start Free Trial</a>
+        <a href="#trial" class="btn-plan btn-plan-outline" data-i18n="price.m.btn">Start Free Trial</a>
       </div>
       <div class="pricing-card popular">
-        <div class="popular-badge">BEST VALUE</div>
-        <div class="plan-name">Annual</div>
-        <div class="plan-price">$290 <span>/ yr</span></div>
-        <div class="plan-note">Per location · 2 months free 🎉</div>
+        <div class="popular-badge" data-i18n="price.a.badge">BEST VALUE</div>
+        <div class="plan-name" data-i18n="price.a.name">Annual</div>
+        <div class="plan-price">$290 <span data-i18n="price.a.period">/ yr</span></div>
+        <div class="plan-note" data-i18n="price.a.note">Per location · 2 months free 🎉</div>
         <ul class="plan-features">
-          <li><span class="check">✓</span> Everything in Monthly</li>
-          <li><span class="check">✓</span> Priority support</li>
-          <li><span class="check">✓</span> Multi-location dashboard</li>
-          <li><span class="check">✓</span> Custom audio branding</li>
-          <li><span class="check">✓</span> Early feature access</li>
+          <li><span class="check">✓</span><span data-i18n="price.a.f1">Everything in Monthly</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.a.f2">Priority support</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.a.f3">Multi-location dashboard</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.a.f4">Custom audio branding</span></li>
+          <li><span class="check">✓</span><span data-i18n="price.a.f5">Early feature access</span></li>
         </ul>
-        <a href="#trial" class="btn-plan btn-plan-primary">Get Started</a>
+        <a href="#trial" class="btn-plan btn-plan-primary" data-i18n="price.a.btn">Get Started</a>
       </div>
     </div>
   </div>
@@ -489,32 +519,32 @@
 <!-- PROFIT / ROI -->
 <section id="profit">
   <div class="container">
-    <div class="section-label">Business Model</div>
-    <h2 class="section-title">A Business Built to Scale</h2>
+    <div class="section-label" data-i18n="roi.label">Business Model</div>
+    <h2 class="section-title" data-i18n="roi.title">A Business Built to Scale</h2>
     <div class="profit-grid">
       <div class="profit-text">
-        <p>NoiseLens is designed for exponential margins. With near-zero marginal cost per new client, every subscription added goes almost entirely to the bottom line.</p>
-        <p style="margin-top:16px">Initial development costs <strong>$6,000</strong> — a lean, one-time investment. From there, monthly operating costs are a fixed <strong>~$500</strong> regardless of client count, covering cloud infrastructure and support.</p>
+        <p data-i18n="roi.p1">NoiseLens is designed for exponential margins. With near-zero marginal cost per new client, every subscription added goes almost entirely to the bottom line.</p>
+        <p style="margin-top:16px" data-i18n="roi.p2">Initial development costs <strong>$6,000</strong> — a lean, one-time investment. From there, monthly operating costs are a fixed <strong>~$500</strong> regardless of client count, covering cloud infrastructure and support.</p>
       </div>
       <div class="profit-card">
         <div class="profit-row">
-          <span class="label">Monthly Revenue (200 clients)</span>
+          <span class="label" data-i18n="roi.r1.label">Monthly Revenue (200 clients)</span>
           <span class="value accent">$5,800</span>
         </div>
         <div class="profit-row">
-          <span class="label">Monthly Operating Cost</span>
+          <span class="label" data-i18n="roi.r2.label">Monthly Operating Cost</span>
           <span class="value">~$500</span>
         </div>
         <div class="profit-row">
-          <span class="label">Est. Net Profit</span>
+          <span class="label" data-i18n="roi.r3.label">Est. Net Profit</span>
           <span class="value green">$5,300 / mo</span>
         </div>
         <div class="profit-row">
-          <span class="label">Dev Investment Payback</span>
-          <span class="value">~2 months</span>
+          <span class="label" data-i18n="roi.r4.label">Dev Investment Payback</span>
+          <span class="value" data-i18n="roi.r4.value">~2 months</span>
         </div>
         <div class="profit-row">
-          <span class="label">Marginal Cost Per New Client</span>
+          <span class="label" data-i18n="roi.r5.label">Marginal Cost Per New Client</span>
           <span class="value green">≈ $0</span>
         </div>
       </div>
@@ -524,20 +554,338 @@
 
 <!-- CTA -->
 <section class="cta-section" id="trial">
-  <h2>Ready to Transform<br /><span style="background:linear-gradient(135deg,var(--accent),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Your Space's Sound?</span></h2>
-  <p>Join cafes, offices, and coworking spaces that run on NoiseLens.<br />First 30 days are completely free — no credit card required.</p>
+  <h2 data-i18n="cta.h2.plain">Ready to Transform<br /><span style="background:linear-gradient(135deg,var(--accent),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent" data-i18n="cta.h2.highlight">Your Space's Sound?</span></h2>
+  <p data-i18n="cta.sub">Join cafes, offices, and coworking spaces that run on NoiseLens.<br />First 30 days are completely free — no credit card required.</p>
   <div class="hero-actions" style="justify-content:center;margin-top:32px;">
-    <a href="mailto:hello@noiselens.io" class="btn-primary">Start Free Trial →</a>
-    <a href="mailto:hello@noiselens.io" class="btn-secondary">Contact Sales</a>
+    <a href="mailto:hello@noiselens.io" class="btn-primary" data-i18n="cta.btn1">Start Free Trial →</a>
+    <a href="mailto:hello@noiselens.io" class="btn-secondary" data-i18n="cta.btn2">Contact Sales</a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="logo">NoiseLens</div>
-  <p>© 2026 NoiseLens. All rights reserved.</p>
-  <p style="color:var(--muted);font-size:.8rem">AI-powered acoustic management for modern spaces.</p>
+  <p data-i18n="footer.copy">© 2026 NoiseLens. All rights reserved.</p>
+  <p style="color:var(--muted);font-size:.8rem" data-i18n="footer.tagline">AI-powered acoustic management for modern spaces.</p>
 </footer>
+
+<script>
+const i18n = {
+  en: {
+    "nav.how": "How It Works",
+    "nav.features": "Features",
+    "nav.pricing": "Pricing",
+    "nav.roi": "ROI",
+    "nav.cta": "Start Free Trial",
+    "hero.badge": "AI-Powered Acoustic Management",
+    "hero.h1.plain": "Your Space Sounds",
+    "hero.h1.highlight": "Exactly Right.",
+    "hero.sub": "NoiseLens uses real-time AI to detect environmental noise and automatically adjust background audio — so your cafe, office, or coworking space always feels perfect.",
+    "hero.cta1": "Start 30-Day Free Trial",
+    "hero.cta2": "See How It Works",
+    "hero.stat1": "Per Location / Month",
+    "hero.stat2": "Day Free Trial",
+    "hero.stat3": "Est. Net Profit @ 200 Clients",
+    "how.label": "How It Works",
+    "how.title": "Set It. Forget It. Sound Perfect.",
+    "how.sub": "NoiseLens handles everything automatically — no manual adjustments needed.",
+    "how.s1.title": "Install & Connect",
+    "how.s1.body": "Plug in the NoiseLens sensor and connect to your Wi-Fi. Setup takes under 5 minutes with no technical expertise required.",
+    "how.s2.title": "AI Listens Constantly",
+    "how.s2.body": "Our sound classification AI monitors ambient noise levels in real-time, detecting changes in crowd size, conversations, and activity.",
+    "how.s3.title": "Audio Adjusts Automatically",
+    "how.s3.body": "When noise rises, NoiseLens shifts to focused, low-distraction audio. When it's quiet, it eases into a warmer, more ambient soundscape.",
+    "how.s4.title": "Monitor via Dashboard",
+    "how.s4.body": "Track acoustic trends, override settings, and customize thresholds from a clean web dashboard — anytime, anywhere.",
+    "feat.label": "Features",
+    "feat.title": "Everything Your Space Needs",
+    "feat.sub": "Powerful under the hood. Invisible in practice.",
+    "feat.f1.title": "Real-Time Sound Classification",
+    "feat.f1.body": "AI-powered microphone array classifies noise types — chatter, music bleed, HVAC — and responds in milliseconds.",
+    "feat.f2.title": "Dynamic Audio Engine",
+    "feat.f2.body": "Curated adaptive playlists that shift genre, tempo, and volume based on live acoustic conditions — not just a timer.",
+    "feat.f3.title": "Analytics Dashboard",
+    "feat.f3.body": "Visual noise heatmaps, peak hours, and audio response logs. Understand your space like never before.",
+    "feat.f4.title": "Fully Customizable",
+    "feat.f4.body": "Set your preferred noise thresholds, audio genres, and volume limits. NoiseLens adapts to your brand and vibe.",
+    "feat.f5.title": "Multi-Location Management",
+    "feat.f5.body": "Manage all your locations from a single dashboard. Chain operators can set global profiles or customize per-location.",
+    "feat.f6.title": "Privacy-First Design",
+    "feat.f6.body": "NoiseLens measures decibel levels and patterns — never records or stores voice content. GDPR-ready by design.",
+    "who.label": "Who It's For",
+    "who.title": "Built for Spaces That Matter",
+    "who.sub": "Any business where ambiance drives experience — NoiseLens fits right in.",
+    "who.t1.title": "Cafes",
+    "who.t1.body": "Keep the buzz without the chaos. Create an atmosphere that keeps customers coming back.",
+    "who.t2.title": "Corporate Offices",
+    "who.t2.body": "Boost focus and reduce fatigue with scientifically tuned acoustic environments.",
+    "who.t3.title": "Coworking Spaces",
+    "who.t3.body": "Cater to dozens of different working styles simultaneously, automatically.",
+    "who.t4.title": "Restaurants",
+    "who.t4.body": "Match the energy of the dining rush without manual adjustments mid-service.",
+    "price.label": "Pricing",
+    "price.title": "Simple, Transparent Pricing",
+    "price.sub": "One price per location. No hidden fees. Cancel anytime.",
+    "price.m.name": "Monthly",
+    "price.m.period": "/ mo",
+    "price.m.note": "Per location · No commitment",
+    "price.m.f1": "Real-time noise monitoring",
+    "price.m.f2": "Dynamic audio adjustment",
+    "price.m.f3": "Analytics dashboard",
+    "price.m.f4": "Email support",
+    "price.m.f5": "30-day free trial",
+    "price.m.btn": "Start Free Trial",
+    "price.a.badge": "BEST VALUE",
+    "price.a.name": "Annual",
+    "price.a.period": "/ yr",
+    "price.a.note": "Per location · 2 months free 🎉",
+    "price.a.f1": "Everything in Monthly",
+    "price.a.f2": "Priority support",
+    "price.a.f3": "Multi-location dashboard",
+    "price.a.f4": "Custom audio branding",
+    "price.a.f5": "Early feature access",
+    "price.a.btn": "Get Started",
+    "roi.label": "Business Model",
+    "roi.title": "A Business Built to Scale",
+    "roi.p1": "NoiseLens is designed for exponential margins. With near-zero marginal cost per new client, every subscription added goes almost entirely to the bottom line.",
+    "roi.p2": "Initial development costs <strong>$6,000</strong> — a lean, one-time investment. From there, monthly operating costs are a fixed <strong>~$500</strong> regardless of client count, covering cloud infrastructure and support.",
+    "roi.r1.label": "Monthly Revenue (200 clients)",
+    "roi.r2.label": "Monthly Operating Cost",
+    "roi.r3.label": "Est. Net Profit",
+    "roi.r4.label": "Dev Investment Payback",
+    "roi.r4.value": "~2 months",
+    "roi.r5.label": "Marginal Cost Per New Client",
+    "cta.h2.plain": "Ready to Transform",
+    "cta.h2.highlight": "Your Space's Sound?",
+    "cta.sub": "Join cafes, offices, and coworking spaces that run on NoiseLens.<br />First 30 days are completely free — no credit card required.",
+    "cta.btn1": "Start Free Trial →",
+    "cta.btn2": "Contact Sales",
+    "footer.copy": "© 2026 NoiseLens. All rights reserved.",
+    "footer.tagline": "AI-powered acoustic management for modern spaces."
+  },
+
+  ko: {
+    "nav.how": "작동 원리",
+    "nav.features": "기능",
+    "nav.pricing": "요금제",
+    "nav.roi": "수익성",
+    "nav.cta": "무료 체험 시작",
+    "hero.badge": "AI 기반 음향 환경 관리",
+    "hero.h1.plain": "공간의 소리가",
+    "hero.h1.highlight": "완벽해집니다.",
+    "hero.sub": "NoiseLens는 실시간 AI로 주변 소음을 감지하고 배경음악을 자동으로 조절합니다. 카페, 사무실, 코워킹 스페이스가 항상 최적의 분위기를 유지합니다.",
+    "hero.cta1": "30일 무료 체험 시작",
+    "hero.cta2": "작동 방식 보기",
+    "hero.stat1": "위치당 / 월",
+    "hero.stat2": "일 무료 체험",
+    "hero.stat3": "200개 고객사 기준 순이익 추정",
+    "how.label": "작동 원리",
+    "how.title": "설치만 하면 끝. 소리는 알아서.",
+    "how.sub": "NoiseLens가 모든 것을 자동으로 처리합니다 — 수동 조작 불필요.",
+    "how.s1.title": "설치 & 연결",
+    "how.s1.body": "NoiseLens 센서를 꽂고 Wi-Fi에 연결하세요. 기술 전문 지식 없이도 5분 이내에 설정이 완료됩니다.",
+    "how.s2.title": "AI가 지속적으로 감지",
+    "how.s2.body": "음향 분류 AI가 실시간으로 주변 소음 수준을 모니터링하며 인파, 대화, 활동 변화를 감지합니다.",
+    "how.s3.title": "자동 오디오 조절",
+    "how.s3.body": "소음이 커지면 집중력을 높이는 조용한 음악으로 전환하고, 조용해지면 따뜻한 앰비언트 사운드로 부드럽게 이어집니다.",
+    "how.s4.title": "대시보드로 모니터링",
+    "how.s4.body": "웹 대시보드에서 음향 트렌드 추적, 설정 변경, 임계값 커스터마이징을 언제 어디서나 할 수 있습니다.",
+    "feat.label": "주요 기능",
+    "feat.title": "공간에 필요한 모든 것",
+    "feat.sub": "내부는 강력하게. 겉으로는 조용하게.",
+    "feat.f1.title": "실시간 소음 분류",
+    "feat.f1.body": "AI 마이크 어레이가 대화 소음, 음악 누출, HVAC 등 소음 유형을 분류하고 수 밀리초 안에 반응합니다.",
+    "feat.f2.title": "다이나믹 오디오 엔진",
+    "feat.f2.body": "타이머가 아닌 실시간 음향 환경에 따라 장르, 템포, 볼륨을 자동으로 조정하는 적응형 플레이리스트.",
+    "feat.f3.title": "분석 대시보드",
+    "feat.f3.body": "소음 히트맵, 피크 시간대, 오디오 반응 로그를 시각화하여 공간을 더 잘 이해하세요.",
+    "feat.f4.title": "완전한 커스터마이징",
+    "feat.f4.body": "소음 임계값, 오디오 장르, 볼륨 한도를 직접 설정하세요. NoiseLens는 브랜드와 분위기에 맞게 조정됩니다.",
+    "feat.f5.title": "다중 지점 관리",
+    "feat.f5.body": "하나의 대시보드에서 모든 지점을 관리하세요. 체인 운영자는 전역 프로필을 설정하거나 지점별로 커스터마이징할 수 있습니다.",
+    "feat.f6.title": "프라이버시 우선 설계",
+    "feat.f6.body": "NoiseLens는 데시벨 수준과 패턴만 측정합니다 — 음성을 녹음하거나 저장하지 않습니다. GDPR 준수 설계.",
+    "who.label": "대상 고객",
+    "who.title": "중요한 공간을 위해 만들어졌습니다",
+    "who.sub": "분위기가 경험을 좌우하는 모든 비즈니스에 NoiseLens가 딱 맞습니다.",
+    "who.t1.title": "카페",
+    "who.t1.body": "활기는 살리고 혼잡함은 줄이세요. 고객이 다시 찾아오는 분위기를 만드세요.",
+    "who.t2.title": "기업 사무실",
+    "who.t2.body": "과학적으로 조율된 음향 환경으로 집중력을 높이고 피로를 줄이세요.",
+    "who.t3.title": "코워킹 스페이스",
+    "who.t3.body": "다양한 업무 스타일을 동시에, 자동으로 수용하세요.",
+    "who.t4.title": "레스토랑",
+    "who.t4.body": "서비스 중 수동 조작 없이 식사 시간의 에너지와 음악을 자동으로 맞추세요.",
+    "price.label": "요금제",
+    "price.title": "간단하고 투명한 요금",
+    "price.sub": "지점당 단일 가격. 숨겨진 비용 없음. 언제든 취소 가능.",
+    "price.m.name": "월간",
+    "price.m.period": "/ 월",
+    "price.m.note": "지점당 · 약정 없음",
+    "price.m.f1": "실시간 소음 모니터링",
+    "price.m.f2": "다이나믹 오디오 조절",
+    "price.m.f3": "분석 대시보드",
+    "price.m.f4": "이메일 지원",
+    "price.m.f5": "30일 무료 체험",
+    "price.m.btn": "무료 체험 시작",
+    "price.a.badge": "최고 가성비",
+    "price.a.name": "연간",
+    "price.a.period": "/ 년",
+    "price.a.note": "지점당 · 2개월 무료 🎉",
+    "price.a.f1": "월간 플랜의 모든 기능",
+    "price.a.f2": "우선 지원",
+    "price.a.f3": "다중 지점 대시보드",
+    "price.a.f4": "커스텀 오디오 브랜딩",
+    "price.a.f5": "신기능 조기 이용",
+    "price.a.btn": "시작하기",
+    "roi.label": "비즈니스 모델",
+    "roi.title": "확장을 위해 설계된 비즈니스",
+    "roi.p1": "NoiseLens는 기하급수적인 마진을 위해 설계되었습니다. 신규 고객 1명당 추가 비용이 거의 없기 때문에, 구독이 늘어날수록 수익이 그대로 이익으로 쌓입니다.",
+    "roi.p2": "초기 개발 비용은 <strong>$6,000</strong> — 단 한 번의 린한 투자입니다. 이후 월 운영 비용은 고객 수에 관계없이 고정 <strong>~$500</strong>으로, 클라우드 인프라와 지원을 포함합니다.",
+    "roi.r1.label": "월 매출 (200개 고객사)",
+    "roi.r2.label": "월 운영 비용",
+    "roi.r3.label": "예상 순이익",
+    "roi.r4.label": "개발 투자 회수 기간",
+    "roi.r4.value": "~2개월",
+    "roi.r5.label": "신규 고객당 추가 비용",
+    "cta.h2.plain": "공간의 소리를",
+    "cta.h2.highlight": "지금 바꿔보세요.",
+    "cta.sub": "NoiseLens를 사용하는 카페, 사무실, 코워킹 스페이스에 합류하세요.<br />첫 30일은 완전 무료 — 신용카드 불필요.",
+    "cta.btn1": "무료 체험 시작 →",
+    "cta.btn2": "영업팀 문의",
+    "footer.copy": "© 2026 NoiseLens. All rights reserved.",
+    "footer.tagline": "현대 공간을 위한 AI 음향 환경 관리."
+  },
+
+  ja: {
+    "nav.how": "仕組み",
+    "nav.features": "機能",
+    "nav.pricing": "料金",
+    "nav.roi": "収益性",
+    "nav.cta": "無料トライアル",
+    "hero.badge": "AIによる音響環境マネジメント",
+    "hero.h1.plain": "あなたの空間の音が",
+    "hero.h1.highlight": "完璧になる。",
+    "hero.sub": "NoiseLensはリアルタイムAIで環境ノイズを検出し、BGMを自動調整。カフェ、オフィス、コワーキングスペースが常に最適な音響環境を保ちます。",
+    "hero.cta1": "30日間無料トライアル開始",
+    "hero.cta2": "仕組みを見る",
+    "hero.stat1": "拠点あたり / 月",
+    "hero.stat2": "日間無料トライアル",
+    "hero.stat3": "顧客200社時の純利益（推定）",
+    "how.label": "仕組み",
+    "how.title": "設置するだけ。あとはお任せ。",
+    "how.sub": "NoiseLensがすべて自動で対応 — 手動調整は不要です。",
+    "how.s1.title": "設置・接続",
+    "how.s1.body": "NoiseLensセンサーを接続してWi-Fiに繋ぐだけ。技術的な知識がなくても5分以内にセットアップ完了。",
+    "how.s2.title": "AIが常時モニタリング",
+    "how.s2.body": "音響分類AIがリアルタイムで環境ノイズを監視し、人の増減や会話・活動の変化を検出します。",
+    "how.s3.title": "オーディオを自動調整",
+    "how.s3.body": "ノイズが増すと集中力を高める静かな音楽に切り替え、静かになると温かみのあるアンビエントサウンドに移行します。",
+    "how.s4.title": "ダッシュボードで管理",
+    "how.s4.body": "Webダッシュボードから音響トレンドの確認、設定の変更、しきい値のカスタマイズがいつでもどこでも可能。",
+    "feat.label": "主な機能",
+    "feat.title": "空間に必要なすべてが揃っています",
+    "feat.sub": "強力な内部処理。外からは見えない。",
+    "feat.f1.title": "リアルタイム音響分類",
+    "feat.f1.body": "AIマイクアレイが会話、音楽漏れ、空調など様々なノイズを分類し、ミリ秒単位で反応します。",
+    "feat.f2.title": "ダイナミックオーディオエンジン",
+    "feat.f2.body": "タイマーではなく、ライブの音響状況に応じてジャンル・テンポ・音量をリアルタイムで調整するアダプティブプレイリスト。",
+    "feat.f3.title": "分析ダッシュボード",
+    "feat.f3.body": "ノイズヒートマップ、ピーク時間帯、オーディオ応答ログを可視化。空間をこれまでにないほど深く理解できます。",
+    "feat.f4.title": "完全カスタマイズ",
+    "feat.f4.body": "ノイズしきい値、音楽ジャンル、音量制限を自由に設定。NoiseLensはあなたのブランドと雰囲気に合わせて調整されます。",
+    "feat.f5.title": "複数拠点の一括管理",
+    "feat.f5.body": "単一のダッシュボードですべての拠点を管理。チェーン運営者はグローバルプロファイルの設定や拠点ごとのカスタマイズが可能。",
+    "feat.f6.title": "プライバシー最優先設計",
+    "feat.f6.body": "NoiseLensはデシベルレベルとパターンのみを計測 — 音声の録音・保存は一切行いません。GDPR対応設計。",
+    "who.label": "対象のお客様",
+    "who.title": "重要な空間のために作られました",
+    "who.sub": "雰囲気が体験を左右するすべてのビジネスにNoiseLensは最適です。",
+    "who.t1.title": "カフェ",
+    "who.t1.body": "活気を保ちながら混乱を排除。リピーターが増える空間の雰囲気を作り出します。",
+    "who.t2.title": "コーポレートオフィス",
+    "who.t2.body": "科学的に調整された音響環境で集中力を高め、疲労を軽減します。",
+    "who.t3.title": "コワーキングスペース",
+    "who.t3.body": "多様なワークスタイルに同時に、自動的に対応します。",
+    "who.t4.title": "レストラン",
+    "who.t4.body": "ランチやディナーラッシュのエネルギーに合わせて、手動操作なしで音楽を自動調整。",
+    "price.label": "料金プラン",
+    "price.title": "シンプルで透明な料金体系",
+    "price.sub": "拠点あたり一律料金。隠れた費用なし。いつでもキャンセル可能。",
+    "price.m.name": "月額プラン",
+    "price.m.period": "/ 月",
+    "price.m.note": "拠点あたり · 縛りなし",
+    "price.m.f1": "リアルタイムノイズモニタリング",
+    "price.m.f2": "ダイナミックオーディオ調整",
+    "price.m.f3": "分析ダッシュボード",
+    "price.m.f4": "メールサポート",
+    "price.m.f5": "30日間無料トライアル",
+    "price.m.btn": "無料トライアル開始",
+    "price.a.badge": "お得なプラン",
+    "price.a.name": "年額プラン",
+    "price.a.period": "/ 年",
+    "price.a.note": "拠点あたり · 2ヶ月分無料 🎉",
+    "price.a.f1": "月額プランの全機能",
+    "price.a.f2": "優先サポート",
+    "price.a.f3": "複数拠点ダッシュボード",
+    "price.a.f4": "カスタムオーディオブランディング",
+    "price.a.f5": "新機能の先行利用",
+    "price.a.btn": "今すぐ始める",
+    "roi.label": "ビジネスモデル",
+    "roi.title": "スケールするビジネス構造",
+    "roi.p1": "NoiseLensは指数関数的なマージンを実現する設計です。新規顧客あたりの限界コストがほぼゼロのため、サブスクリプションが増えるほど収益がそのまま利益になります。",
+    "roi.p2": "初期開発費用は <strong>$6,000</strong> — 一度きりのリーンな投資です。その後の月次運営コストは顧客数に関係なく固定 <strong>~$500</strong>（クラウドインフラとサポートを含む）。",
+    "roi.r1.label": "月次売上（顧客200社）",
+    "roi.r2.label": "月次運営コスト",
+    "roi.r3.label": "推定純利益",
+    "roi.r4.label": "開発投資回収期間",
+    "roi.r4.value": "約2ヶ月",
+    "roi.r5.label": "新規顧客あたりの限界コスト",
+    "cta.h2.plain": "あなたの空間の音を",
+    "cta.h2.highlight": "今すぐ変えましょう。",
+    "cta.sub": "NoiseLensを導入しているカフェ・オフィス・コワーキングスペースに加わりましょう。<br />最初の30日間は完全無料 — クレジットカード不要。",
+    "cta.btn1": "無料トライアル開始 →",
+    "cta.btn2": "営業チームに問い合わせ",
+    "footer.copy": "© 2026 NoiseLens. All rights reserved.",
+    "footer.tagline": "現代空間のためのAI音響マネジメント。"
+  }
+};
+
+let currentLang = 'en';
+
+function applyLang(lang) {
+  const dict = i18n[lang];
+  if (!dict) return;
+
+  document.body.classList.add('lang-switching');
+
+  setTimeout(() => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        // use innerHTML so <strong> tags in roi.p2 render correctly
+        el.innerHTML = dict[key];
+      }
+    });
+
+    document.documentElement.lang = lang;
+    document.body.classList.remove('lang-switching');
+  }, 150);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.getAttribute('data-lang');
+    if (lang === currentLang) return;
+    currentLang = lang;
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    applyLang(lang);
+  });
+});
+</script>
 
 </body>
 </html>
